@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Installing...</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(180deg,#0b2f0b,#16a34a,#ffffff);
+}
+
+.loader{
+    position:relative;
+    z-index:100;
+    text-align:center;
+}
+
+.loader h1{
+    color:#fff;
+    font-size:60px;
+    text-shadow:0 0 15px #00ff66;
+    animation:pulse 1.2s infinite;
+}
+
+.loader p{
+    margin-top:12px;
+    color:#d8ffd8;
+    font-size:20px;
+}
+
+@keyframes pulse{
+    0%,100%{
+        opacity:1;
+        transform:scale(1);
+    }
+    50%{
+        opacity:.6;
+        transform:scale(1.03);
+    }
+}
+
+.star{
+    position:absolute;
+    top:-10px;
+    background:#fff;
+    border-radius:50%;
+    box-shadow:0 0 8px #fff;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-10px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader">
+    <h1 id="status">Installing...</h1>
+    <p id="info">Please wait...</p>
+</div>
+
+<script>
+const statusText = document.getElementById("status");
+const infoText = document.getElementById("info");
+
+function createStar(){
+    const star = document.createElement("div");
+    star.className = "star";
+
+    const size = Math.random()*3 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.left = Math.random()*window.innerWidth + "px";
+
+    const duration = Math.random()*6 + 8;
+    star.style.animationDuration = duration + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), duration * 1000);
+}
+
+setInterval(createStar, 50);
+
+setTimeout(() => {
+    document.title = "Installed!";
+    statusText.textContent = "👽 Alien Spyware Installed";
+    infoText.textContent = "ur device got spyware";
+}, 5000);
+</script>
+
+</body>
+</html>
