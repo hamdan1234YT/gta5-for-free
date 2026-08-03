@@ -71,6 +71,28 @@ body{
         opacity:0;
     }
 }
+
+/* Popup */
+.popup{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:rgba(0,0,0,.85);
+    color:#fff;
+    padding:12px 22px;
+    border-radius:12px;
+    font-size:16px;
+    box-shadow:0 0 20px rgba(0,255,100,.4);
+    opacity:0;
+    transition:.5s;
+    z-index:999;
+}
+
+.popup.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
 </style>
 </head>
 
@@ -79,6 +101,10 @@ body{
 <div class="loader">
     <h1 id="status">Installing...</h1>
     <p id="info">Please wait...</p>
+</div>
+
+<div id="popup" class="popup">
+    ⚠️ur device in trouble virus spoted= spyware. be carefull⚠️ .
 </div>
 
 <script>
@@ -108,7 +134,15 @@ setInterval(createStar, 50);
 setTimeout(() => {
     document.title = "Installed!";
     statusText.textContent = "👽 Alien Spyware Installed";
-    infoText.textContent = "ur device got spyware";
+    infoText.textContent = "ur device got hacked";
+
+    const popup = document.getElementById("popup");
+    popup.classList.add("show");
+
+    setTimeout(() => {
+        popup.classList.remove("show");
+    }, 3000);
+
 }, 5000);
 </script>
 
